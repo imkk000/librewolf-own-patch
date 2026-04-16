@@ -1,0 +1,71 @@
+--- a/netwerk/protocol/http/nsHttpHandler.cpp
++++ b/netwerk/protocol/http/nsHttpHandler.cpp
+@@ -1006,67 +1006,7 @@ const nsCString& nsHttpHandler::UserAgent(bool aShouldResistFingerprinting) {
+ void nsHttpHandler::BuildUserAgent() {
+   LOG(("nsHttpHandler::BuildUserAgent\n"));
+ 
+-  MOZ_ASSERT(!mLegacyAppName.IsEmpty() && !mLegacyAppVersion.IsEmpty(),
+-             "HTTP cannot send practical requests without this much");
+-
+-  // preallocate to worst-case size, which should always be better
+-  // than if we didn't preallocate at all.
+-  mUserAgent.SetCapacity(mLegacyAppName.Length() + mLegacyAppVersion.Length() +
+-#ifndef UA_SPARE_PLATFORM
+-                         mPlatform.Length() +
+-#endif
+-                         mOscpu.Length() + mMisc.Length() + mProduct.Length() +
+-                         mProductSub.Length() + mAppName.Length() +
+-                         mAppVersion.Length() + mCompatFirefox.Length() +
+-                         mCompatDevice.Length() + mDeviceModelId.Length() + 13);
+-
+-  // Application portion
+-  mUserAgent.Assign(mLegacyAppName);
+-  mUserAgent += '/';
+-  mUserAgent += mLegacyAppVersion;
+-  mUserAgent += ' ';
+-
+-  // Application comment
+-  mUserAgent += '(';
+-#ifndef UA_SPARE_PLATFORM
+-  if (!mPlatform.IsEmpty()) {
+-    mUserAgent += mPlatform;
+-    mUserAgent.AppendLiteral("; ");
+-  }
+-#endif
+-  if (!mCompatDevice.IsEmpty()) {
+-    mUserAgent += mCompatDevice;
+-    mUserAgent.AppendLiteral("; ");
+-  } else if (!mOscpu.IsEmpty()) {
+-    mUserAgent += mOscpu;
+-    mUserAgent.AppendLiteral("; ");
+-  }
+-  if (!mDeviceModelId.IsEmpty()) {
+-    mUserAgent += mDeviceModelId;
+-    mUserAgent.AppendLiteral("; ");
+-  }
+-  mUserAgent += mMisc;
+-  mUserAgent += ')';
+-
+-  // Product portion
+-  mUserAgent += ' ';
+-  mUserAgent += mProduct;
+-  mUserAgent += '/';
+-  mUserAgent += mProductSub;
+-
+-  bool isFirefox = mAppName.EqualsLiteral("Firefox");
+-  if (isFirefox || mCompatFirefoxEnabled) {
+-    // "Firefox/x.y" (compatibility) app token
+-    mUserAgent += ' ';
+-    mUserAgent += mCompatFirefox;
+-  }
+-  if (!isFirefox) {
+-    // App portion
+-    mUserAgent += ' ';
+-    mUserAgent += mAppName;
+-    mUserAgent += '/';
+-    mUserAgent += mAppVersion;
+-  }
++  mUserAgent.Assign("Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:136.0) Gecko/20100101 Firefox/136.0");
+ }
+ 
+ #ifdef XP_WIN

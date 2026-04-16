@@ -1,0 +1,34 @@
+--- a/PKGBUILD
++++ b/PKGBUILD
+@@ -110,6 +110,9 @@ source=(
+   https://gitlab.archlinux.org/archlinux/packaging/packages/firefox/-/raw/b210375c92e767950ec8ec8bdceda555e969ee21/0002-Patch-glsl-optimizer-to-build-with-glibc-2.43.patch
+   https://gitlab.archlinux.org/archlinux/packaging/packages/firefox/-/raw/b210375c92e767950ec8ec8bdceda555e969ee21/0003-Bug-2016618-Fix-Linux-sandbox-build-breakage-on-glib.patch
+   https://gitlab.archlinux.org/archlinux/packaging/packages/firefox/-/raw/b210375c92e767950ec8ec8bdceda555e969ee21/0004-Use-wasm32-wasip1-target.patch
++  remove-hpkp-preload-list.patch
++  set-hardcode-ua.patch
++  set-hardcode-rfp-ua.patch
+   $pkgname.desktop
+   "default192x192.png"
+ )
+@@ -119,6 +122,9 @@ sha256sums=('4f182ca27f11fd35aa2fb62ca099ff0533bfce2190a719d3b601eab86f7d3317'
+             '7e8ee1997aa0c6db7de6fe5da0bca88b5c1c3aa2db0b18950e24e5cbe4df8d84'
+             'bf4a7667fb7d7a64795a6ea3d34515c55f46e42872fd3c5a8e8e99964bb3c4e8'
+             '28b086f5492d8e6731fe0dfe34a2e4c6d4d502a9eefa15a31e44b5788cf4df89'
++            'a35e3a0f31ec921ee1c2e04e305617aaf6a6e1acbca679b354a973ab009b8e96'
++            'eb3bec878d11dacc032a256c8d5632c5da43cbd61a56e5c8a2a203f45f398575'
++            '78e3ba53b67109b4f3f9cec4878d96105cfbcaa4dcd6549643dab0f7d26d5fbf'
+             '3d6ac59ae9d5ba4c9fe15f95c1338fa68214dec6119f8432336403e3be50f8ae'
+             '959c94c68cab8d5a8cff185ddf4dca92e84c18dccc6dc7c8fe11c78549cdc2f1')
+ 
+@@ -204,6 +210,11 @@ fi
+ 
+   # Fix build with Clang 22
+   patch -Np1 -i ../0004-Use-wasm32-wasip1-target.patch
++
++  # My Patch
++  patch -Np1 -i ../remove-hpkp-preload-list.patch
++  patch -Np1 -i ../set-hardcode-ua.patch
++  patch -Np1 -i ../set-hardcode-rfp-ua.patch
+ }
+ 
+ 
