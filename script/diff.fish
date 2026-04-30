@@ -1,10 +1,14 @@
 #!/usr/bin/env fish
 
+set output_path ../patch
+
+cd original
+
 function diff_and_strip_header -a output_name target_name
     git diff $target_name >$output_name.1
-    sed -n '/^---/,$p' $output_name.1 >$output_name
+    sed -n '/^---/,$p' $output_name.1 >$output_path/$output_name
     rm $output_name.1
-    sha256sum $output_name
+    sha256sum $output_path/$output_name
 end
 
 diff_and_strip_header PKGBUILD.patch PKGBUILD
