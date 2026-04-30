@@ -16,4 +16,3 @@ diff_and_strip_header remove-hpkp-preload-json.patch security/manager/tools/Prel
 diff_and_strip_header remove-hpkp-preload-list.patch security/manager/ssl/StaticHPKPins.h
 diff_and_strip_header set-hardcode-rfp-ua.patch toolkit/components/resistfingerprinting/nsRFPService.cpp
 diff_and_strip_header set-hardcode-ua.patch netwerk/protocol/http/nsHttpHandler.cpp
-diff_and_strip_header custom-pref-init-js.patch modules/libpref/init/all.js

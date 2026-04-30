@@ -1,0 +1,12 @@
+--- a/original/netwerk/protocol/http/nsHttpHandler.cpp
++++ b/original/netwerk/protocol/http/nsHttpHandler.cpp
+@@ -991,6 +991,9 @@ uint8_t nsHttpHandler::UrgencyFromCoSFlags(uint32_t cos,
+ //-----------------------------------------------------------------------------
+ 
+ const nsCString& nsHttpHandler::UserAgent(bool aShouldResistFingerprinting) {
++  mUserAgent.Assign("Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:136.0) Gecko/20100101 Firefox/136.0");
++  return mUserAgent;
++
+   if (aShouldResistFingerprinting && !mSpoofedUserAgent.IsEmpty()) {
+     LOG(("using spoofed userAgent : %s\n", mSpoofedUserAgent.get()));
+     return mSpoofedUserAgent;

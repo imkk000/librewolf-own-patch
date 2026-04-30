@@ -1,0 +1,39 @@
+--- a/original/PKGBUILD
++++ b/original/PKGBUILD
+@@ -113,6 +113,10 @@ source=(
+   0004-Bug-2023597-Use-wasm32-wasip1-target-for-clang-22.1-.patch::https://gitlab.archlinux.org/archlinux/packaging/packages/firefox/-/raw/79485441f8b5875d618f0a121fd6c4b5e0c9bbd2/0004-Bug-2023597-Use-wasm32-wasip1-target-for-clang-22.1-.patch
+   $pkgname.desktop
+   "default192x192.png"
++  remove-hpkp-preload-json.patch
++  remove-hpkp-preload-list.patch
++  set-hardcode-rfp-ua.patch
++  set-hardcode-ua.patch
+ )
+ 
+ sha256sums=('d6470f5d93b531b9a20f750f2a2903ce20f5186e5bc4e87e28bbb6f4409fe4fa'
+@@ -122,7 +126,11 @@ sha256sums=('d6470f5d93b531b9a20f750f2a2903ce20f5186e5bc4e87e28bbb6f4409fe4fa'
+             '4c958237fa592a9dd299ddc3fe272c8e1da9c2e3e419e595bcb53dc0419913a4'
+             'd6e1dbafe56bc52c8ab6cbf9542cf80e89c1857a71ce08bbbd82804909bcb76f'
+             '3d6ac59ae9d5ba4c9fe15f95c1338fa68214dec6119f8432336403e3be50f8ae'
+-            '959c94c68cab8d5a8cff185ddf4dca92e84c18dccc6dc7c8fe11c78549cdc2f1')
++            '959c94c68cab8d5a8cff185ddf4dca92e84c18dccc6dc7c8fe11c78549cdc2f1'
++            'c63d04049ea59ca23ea86dbfa48e138c78113a9c6ffc012ee7462f38b6d1eaaa'
++            '6cd756558ac2615e187d688bb2c2875a08f47fabeeed39cb8342f49d6f9f425e'
++            '2e6dfd76a265ef185d78f3198313f9407b30d9bb0613c3264528539f73633378'
++            'fc1206abcf90cf60422a535f438360958e42670dcd691c41638066605a138fe2')
+ 
+ validpgpkeys=('662E3CDD6FE329002D0CA5BB40339DD82B12EF16') # https://rpm.librewolf.net/pubkey.gpg
+ 
+@@ -215,6 +223,12 @@ fi
+   # Fix build with Clang 22
+   # https://bugzilla.mozilla.org/show_bug.cgi?id=2023597
+   patch -Np1 -i ../0004-Bug-2023597-Use-wasm32-wasip1-target-for-clang-22.1-.patch
++
++  # My patch
++  patch -Np2 -i ../remove-hpkp-preload-json.patch
++  patch -Np2 -i ../remove-hpkp-preload-list.patch
++  patch -Np2 -i ../set-hardcode-rfp-ua.patch
++  patch -Np2 -i ../set-hardcode-ua.patch
+ }
+ 
+ 
