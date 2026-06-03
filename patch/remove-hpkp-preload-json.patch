@@ -1,5 +1,5 @@
---- a/original/security/manager/tools/PreloadedHPKPins.json
-+++ b/original/security/manager/tools/PreloadedHPKPins.json
+--- a/original/security/manager/tools/PreloadedHPKPins.json	2026-06-01 23:12:40.000000000 +0700
++++ b/original/security/manager/tools/PreloadedHPKPins.json	2026-06-04 00:48:01.744209615 +0700
 @@ -24,168 +24,12 @@
  // Facebook or intermediate CA certs).
  

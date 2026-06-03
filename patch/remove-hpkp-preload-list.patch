@@ -1,6 +1,6 @@
---- a/original/security/manager/ssl/StaticHPKPins.h
-+++ b/original/security/manager/ssl/StaticHPKPins.h
-@@ -292,393 +292,11 @@ struct TransportSecurityPreload {
+--- a/original/security/manager/ssl/StaticHPKPins.h	2026-06-01 23:12:40.000000000 +0700
++++ b/original/security/manager/ssl/StaticHPKPins.h	2026-06-04 00:48:01.742968387 +0700
+@@ -292,392 +292,10 @@
  
  /* Sort hostnames for binary search. */
  static const TransportSecurityPreload kPublicKeyPinningPreloadList[] = {
@@ -395,5 +395,3 @@
  
  static const int32_t kUnknownId = -1;
  
--static const PRTime kPreloadPKPinsExpirationTime = INT64_C(1784085015995000);
-+static const PRTime kPreloadPKPinsExpirationTime = INT64_C(1786737441921000);
