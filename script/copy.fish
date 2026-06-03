@@ -1,7 +1,7 @@
 #!/usr/bin/env fish
 
 set source_path ../librewolf-origin/
-set path $source_path/librewolf-150.0.1-1
+set path $source_path/librewolf-151.0.3-1
 set output original
 
 cp $source_path/PKGBUILD $output
